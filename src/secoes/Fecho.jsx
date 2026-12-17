@@ -4,7 +4,7 @@ export default function Fecho() {
   return (
     <section className="fecho">
       <div className="wrap centro">
-        <p className="fecho-olho">A PROVA É DIA 21 DE FEVEREIRO</p>
+        <p className="fecho-olho">A PROVA É DIA 7 DE MARÇO</p>
         <h2>
           As horas de estudo passam. <span className="hl">A vaga na CETESB fica.</span>
         </h2>

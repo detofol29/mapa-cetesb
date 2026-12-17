@@ -14,7 +14,7 @@ export const CONFIG = {
   termos: "./termos/",
   razaoSocial: "GD SOFTWARE",
   cnpj: "63.787.420/0001-80",
-  dataProva: "21/02/2027",
+  dataProva: "07/03/2027",
 };
 
 /* Link do checkout com os parâmetros de campanha da visita (utm_*, src, sck),

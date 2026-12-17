@@ -96,7 +96,7 @@ export const AMOSTRAS = [
 ].map((a) => ({ ...a, src: `./img/mapa-${String(a.n).padStart(3, "0")}.webp` }));
 
 export const DORES = [
-  "Edital com 12 áreas e prova já em fevereiro",
+  "Edital com 12 áreas e prova já em março",
   "Conhecimentos Específicos valendo peso 2",
   "Lê a Lei 13.303 seca, relê e esquece os valores",
   "Teorias de administração que se misturam na cabeça",
@@ -113,7 +113,7 @@ export const ANATOMIA = [
 
 export const PERFIS = [
   { titulo: "Trabalha o dia inteiro e estuda à noite", texto: "Um tema por página, direto ao ponto, no tempo que cabe na sua rotina." },
-  { titulo: "Vai fazer a prova de 21 de fevereiro", texto: "O conteúdo programático do Edital nº 02/2026 da CETESB, na ordem das áreas, sem adaptação genérica." },
+  { titulo: "Vai fazer a prova de 7 de março", texto: "O conteúdo programático do Edital nº 02/2026 da CETESB, na ordem das áreas, sem adaptação genérica." },
   { titulo: "Já travou na Lei 13.303/2016", texto: "Os arts. 28 a 90 (licitações e contratos nas estatais) destrinchados em 10 mapas, com valores e prazos em destaque." },
   { titulo: "Confunde as teorias da administração", texto: "Clássica, burocracia, relações humanas, sistêmica e contingencial: cada abordagem no seu mapa, com o Cuidado que evita a troca." },
   { titulo: "Faz resumo próprio e não termina nunca", texto: "Os 148 mapas já estão prontos. Use as horas que sobram para resolver questões da FCC." },

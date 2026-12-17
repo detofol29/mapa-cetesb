@@ -39,7 +39,7 @@ Gera `public/img/capa-nova.png`, `capa.webp`, `capa.jpg` (a partir de `--capa`; 
 Requer `pypdfium2` e `Pillow`.
 
 ## Dados do edital usados na página
-Edital nº 02/2026 (CETESB, FCC), publicado em 10/11/2026: prova objetiva em 21/02/2027 (manhã, 3 horas), 60 questões:
+Edital nº 02/2026 (CETESB, FCC), publicado em 10/11/2026: prova objetiva em 07/03/2027 (manhã, 3 horas), 60 questões:
 Conhecimentos Básicos peso 1 (Português 10, Matemática e Raciocínio Lógico 10, Informática 5, Noções de Administração
 Pública 5) e Conhecimentos Específicos peso 2 (30). Aprovação com média ponderada ≥ 5,00; habilitados até a 140ª posição.
 O sumário do PDF cobre todos os tópicos do Anexo III para Técnico Administrativo.
