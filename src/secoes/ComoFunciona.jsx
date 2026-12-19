@@ -1,6 +1,7 @@
-import { PASSOS } from "../dados.js";
+import { useProduto } from "../produto.js";
 
 export default function ComoFunciona() {
+  const { PASSOS } = useProduto();
   return (
     <section className="sec como">
       <div className="wrap">

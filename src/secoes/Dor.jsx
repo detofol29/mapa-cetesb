@@ -1,6 +1,7 @@
-import { DORES } from "../dados.js";
+import { useProduto } from "../produto.js";
 
 export default function Dor() {
+  const { DORES } = useProduto();
   return (
     <section className="sec dor">
       <div className="wrap centro">

@@ -1,20 +1,30 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-function subpaginasLegais() {
+// Páginas servidas como pasta/index.html. Na hospedagem (Vercel) /rota abre rota/index.html;
+// aqui o dev e o preview fazem o mesmo.
+const PASTAS = [
+  "/privacidade",
+  "/termos",
+  "/eng-ambiental-e-sanitaria",
+  "/eng-ambiental-e-sanitaria/privacidade",
+  "/eng-ambiental-e-sanitaria/termos",
+];
+
+function subpaginas() {
   const rewrite = (req, _res, next) => {
     if (req.url) {
       const [pathname, search = ""] = req.url.split("?");
-      if (pathname === "/privacidade" || pathname === "/privacidade/") {
-        req.url = "/privacidade/index.html" + (search ? `?${search}` : "");
-      } else if (pathname === "/termos" || pathname === "/termos/") {
-        req.url = "/termos/index.html" + (search ? `?${search}` : "");
+      const pasta = pathname.replace(/\/$/, "");
+      if (PASTAS.includes(pasta)) {
+        req.url = `${pasta}/index.html` + (search ? `?${search}` : "");
       }
     }
     next();
   };
   return {
-    name: "subpaginas-legais",
+    name: "subpaginas",
     configureServer(server) {
       server.middlewares.use(rewrite);
     },
@@ -27,5 +37,13 @@ function subpaginasLegais() {
 // base relativa: o dist/ funciona em qualquer pasta de qualquer hospedagem estática
 export default defineConfig({
   base: "./",
-  plugins: [subpaginasLegais(), react()],
+  plugins: [subpaginas(), react()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, "index.html"),
+        "eng-ambiental-e-sanitaria": resolve(import.meta.dirname, "eng-ambiental-e-sanitaria/index.html"),
+      },
+    },
+  },
 });

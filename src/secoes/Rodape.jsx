@@ -1,13 +1,13 @@
-import { CONFIG } from "../config.js";
-import { PRODUTO } from "../dados.js";
+import { useProduto } from "../produto.js";
 
 export default function Rodape() {
+  const { CONFIG, PRODUTO } = useProduto();
   return (
     <footer className="rodape">
       <div className="wrap">
         <p className="rodape-marca">{PRODUTO.nome}</p>
         <p className="rodape-legal">
-          Material de estudo autoral e independente, produzido a partir do Edital CETESB nº 02/2026 e das fontes oficiais indicadas no
+          Material de estudo autoral e independente, produzido a partir do Edital CETESB {PRODUTO.numeroEdital} e das fontes oficiais indicadas no
           rodapé de cada mapa. Sem vínculo com a CETESB (Companhia Ambiental do Estado de São Paulo), com a Fundação Carlos Chagas
           (FCC) ou com qualquer órgão público. Não substitui a leitura do edital e da legislação. Não garante
           aprovação: os resultados dependem do estudo de cada pessoa.

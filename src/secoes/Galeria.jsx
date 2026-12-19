@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { AMOSTRAS } from "../dados.js";
+import { useProduto } from "../produto.js";
 
 export default function Galeria() {
+  const { AMOSTRAS } = useProduto();
   const [pausado, setPausado] = useState(false);
   const [aberta, setAberta] = useState(null);
   const dialogo = useRef(null);

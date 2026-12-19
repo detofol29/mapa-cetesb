@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Gera as imagens do site (public/img/) a partir do PDF final dos mapas.
 
-Uso: py -I scripts/gerar_previas.py caminho/do/ebook.pdf [--capa caminho/da/capa.png] [mapas...]
+Uso: py -I scripts/gerar_previas.py caminho/do/ebook.pdf [--capa caminho/da/capa.png] [--saida pasta] [mapas...]
 Ex.: py -I scripts/gerar_previas.py "../mapa-cetesb/Mapa da Aprovação CETESB 2026 - Técnico Administrativo.pdf" --capa "../mapa-cetesb/Mapa visual da aprovação na CETESB.png"
 
 Layout do PDF: página 1 = capa, páginas 2-3 = sumário, depois um mapa por página.
 A página de cada mapa é achada pelo texto "MAPA N •" impresso nela (hoje, mapa N = página N+3).
 Com --capa, a capa do site vem dessa imagem; sem ele, da página 1 do PDF.
-Saída: img/capa.webp, img/capa.jpg, img/capa-nova.png (og:image) e img/mapa-NNN.webp.
+--saida é a pasta dentro de public/ (padrão: img). Ex.: --saida img/eng-ambiental-e-sanitaria
+Saída: capa.webp, capa.jpg, capa-nova.png (og:image) e mapa-NNN.webp.
 """
 import re
 import sys
@@ -24,10 +25,15 @@ if "--capa" in args:
     i = args.index("--capa")
     capa_arq = Path(args[i + 1])
     del args[i:i + 2]
+saida = "img"
+if "--saida" in args:
+    i = args.index("--saida")
+    saida = args[i + 1]
+    del args[i:i + 2]
 pdf = Path(sys.argv[1])
 mapas = [int(x) for x in args] or PADRAO
 doc = pdfium.PdfDocument(str(pdf))
-out = Path(__file__).resolve().parent.parent / "public" / "img"
+out = Path(__file__).resolve().parent.parent / "public" / saida
 out.mkdir(parents=True, exist_ok=True)
 
 pagina_do_mapa = {}

@@ -1,4 +1,4 @@
-import { CONFIG, linkCheckout } from "../config.js";
+import { linkCheckout, useProduto } from "../produto.js";
 
 const Check = () => (
   <span className="check" aria-hidden="true">
@@ -8,25 +8,21 @@ const Check = () => (
   </span>
 );
 
-const AVATARES = [
-  "./img/avatar-1.webp",
-  "./img/avatar-2.webp",
-  "./img/avatar-3.webp",
-  "./img/avatar-4.webp",
-];
+const AVATARES = ["avatar-1.webp", "avatar-2.webp", "avatar-3.webp", "avatar-4.webp"];
 
 export default function Hero() {
+  const { CONFIG, PRODUTO, HERO } = useProduto();
   return (
     <header className="hero" id="hero">
       <div className="wrap hero-grid">
         <span className="badge-pill">
-          <span className="dot" aria-hidden="true" /> Mapa da Aprovação · Técnico Administrativo CETESB 2026
+          <span className="dot" aria-hidden="true" /> {HERO.badge}
         </span>
 
         <h1>
           Domine o Edital da CETESB e{" "}
           <span className="hero-teal">garanta a aprovação</span> que paga{" "}
-          <span className="hero-hl">R$ 5.614 por mês.</span>
+          <span className="hero-hl">{HERO.salario} por mês.</span>
         </h1>
 
         <div
@@ -37,7 +33,7 @@ export default function Hero() {
           <div className="product-art product-art--hero">
             <img
               className="product-sheet sheet-left"
-              src="./img/mapa-091.webp"
+              src={HERO.folhaEsq}
               alt=""
               width="954"
               height="1349"
@@ -45,7 +41,7 @@ export default function Hero() {
             />
             <img
               className="product-sheet sheet-right"
-              src="./img/mapa-138.webp"
+              src={HERO.folhaDir}
               alt=""
               width="954"
               height="1349"
@@ -53,8 +49,8 @@ export default function Hero() {
             />
             <div className="product-book">
               <img
-                src="./img/capa.webp"
-                alt="Capa do material Mapa da Aprovação CETESB 2026 Técnico Administrativo"
+                src={PRODUTO.capa}
+                alt={`Capa do material ${PRODUTO.nome}`}
                 width="894"
                 height="1263"
                 loading="eager"
@@ -64,7 +60,7 @@ export default function Hero() {
             <div className="product-phone">
               <div className="phone-speaker" />
               <img
-                src="./img/capa.webp"
+                src={PRODUTO.capa}
                 alt=""
                 width="894"
                 height="1263"
@@ -76,7 +72,7 @@ export default function Hero() {
 
         <div className="hero-copy">
           <p className="lead">
-            148 mapas mentais para estudar de forma inteligente, em poucas horas por dia, e garantir sua aprovação no
+            {PRODUTO.totalMapas} mapas mentais para estudar de forma inteligente, em poucas horas por dia, e garantir sua aprovação no
             dia {CONFIG.dataProva.slice(0, 5)}.
           </p>
 
@@ -92,18 +88,18 @@ export default function Hero() {
             </li>
           </ul>
 
-          <a href={linkCheckout()} className="btn btn--lg hero-cta">
+          <a href={linkCheckout(CONFIG.checkout)} className="btn btn--lg hero-cta">
             QUERO O MAPA DA APROVAÇÃO <span className="arr" aria-hidden="true">→</span>
           </a>
 
           <div className="uso-linha">
             <div className="uso-avs" aria-hidden="true">
-              {AVATARES.map((src) => (
-                <img key={src} src={src} alt="" width="44" height="44" loading="lazy" decoding="async" />
+              {AVATARES.map((arq) => (
+                <img key={arq} src={`${CONFIG.raiz}img/${arq}`} alt="" width="44" height="44" loading="lazy" decoding="async" />
               ))}
             </div>
             <p>
-              Cobre o edital inteiro, <strong>do Português à Lei 13.303/2016, nas 12 áreas</strong>.
+              Cobre o edital inteiro, <strong>{HERO.deAte}, nas {PRODUTO.areas}</strong>.
             </p>
           </div>
         </div>

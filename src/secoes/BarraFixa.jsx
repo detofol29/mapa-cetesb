@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import Cta from "../Cta.jsx";
-import { CONFIG } from "../config.js";
+import { useProduto } from "../produto.js";
 
 // No celular: aparece depois que o hero sai da tela e some enquanto a oferta está visível.
 export default function BarraFixa() {
+  const { CONFIG } = useProduto();
   const [heroFora, setHeroFora] = useState(false);
   const [ofertaVista, setOfertaVista] = useState(false);
 

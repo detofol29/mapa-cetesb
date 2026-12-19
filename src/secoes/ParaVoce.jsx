@@ -1,6 +1,7 @@
-import { PERFIS } from "../dados.js";
+import { useProduto } from "../produto.js";
 
 export default function ParaVoce() {
+  const { PERFIS } = useProduto();
   return (
     <section className="sec para-voce">
       <div className="wrap">

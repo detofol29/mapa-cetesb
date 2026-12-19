@@ -567,6 +567,7 @@ h3 { font-weight: 700; }
 @media (min-width: 640px) {
   .partes, .perfis { grid-template-columns: repeat(2, 1fr); }
   .partes > .parte:first-child { grid-column: 1 / -1; }
+  .partes > .parte:last-child:nth-child(even) { grid-column: 1 / -1; } /* último card sozinho na linha ocupa a largura toda */
   .passos { grid-template-columns: repeat(3, 1fr); }
   .oferta-grid { grid-template-columns: 190px 1fr; }
   .oferta-card { padding: 48px 40px 34px; }
